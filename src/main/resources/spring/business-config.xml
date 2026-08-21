@@ -22,9 +22,6 @@
     <!-- (in this case, JDBC-related settings for the JPA EntityManager definition below) -->
     <context:property-placeholder location="classpath:spring/data-access.properties" system-properties-mode="OVERRIDE"/>
 
-    <!-- enables scanning for @Transactional annotations -->
-    <tx:annotation-driven/>
-
 
     <!-- ==================		 3 Profiles to choose from 			===================
                                     - jdbc (uses Spring" JdbcTemplate)
