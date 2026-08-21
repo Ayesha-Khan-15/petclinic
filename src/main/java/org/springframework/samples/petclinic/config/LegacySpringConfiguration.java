@@ -1,0 +1,14 @@
+package org.springframework.samples.petclinic.config;
+
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.ImportResource;
+
+@Configuration
+@ImportResource({
+    "classpath:spring/business-config.xml",
+    "classpath:spring/datasource-config.xml",
+    "classpath:spring/mvc-core-config.xml",
+    "classpath:spring/tools-config.xml"
+})
+public class LegacySpringConfiguration {
+}
