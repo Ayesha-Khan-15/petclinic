@@ -18,6 +18,7 @@ package org.springframework.samples.petclinic.repository.jpa;
 import org.springframework.samples.petclinic.model.Vet;
 import org.springframework.samples.petclinic.repository.VetRepository;
 import org.springframework.stereotype.Repository;
+import org.springframework.context.annotation.Profile;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
@@ -34,6 +35,7 @@ import java.util.Collection;
  * @since 22.4.2006
  */
 @Repository
+@Profile("jpa")
 public class JpaVetRepositoryImpl implements VetRepository {
 
     @PersistenceContext
