@@ -12,9 +12,6 @@
 
     <!-- ========================= RESOURCE DEFINITIONS ========================= -->
 
-    <!-- import the dataSource definition -->
-    <import resource="datasource-config.xml"/>
-
     <context:component-scan
         base-package="org.springframework.samples.petclinic.service"/>
 
