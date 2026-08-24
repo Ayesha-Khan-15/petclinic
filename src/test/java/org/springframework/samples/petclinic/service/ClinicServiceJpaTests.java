@@ -1,7 +1,7 @@
 package org.springframework.samples.petclinic.service;
 
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
+import org.springframework.boot.test.context.SpringBootTest;
 
 /**
  * <p> Integration test using the jpa profile.
@@ -12,8 +12,8 @@ import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
  * @see AbstractClinicServiceTests AbstractClinicServiceTests for more details. </p>
  */
 
-@SpringJUnitConfig(locations = {"classpath:spring/business-config.xml"})
-@ActiveProfiles("jpa")
+@SpringBootTest
+@ActiveProfiles({"h2", "jpa"})
 class ClinicServiceJpaTests extends AbstractClinicServiceTests {
 
 }

@@ -58,19 +58,8 @@
     </beans>
 
     <beans profile="jdbc">
-        <!-- Transaction manager for a single JDBC DataSource (alternative to JTA) -->
-        <bean id="transactionManager" class="org.springframework.jdbc.datasource.DataSourceTransactionManager"
-              p:dataSource-ref="dataSource"/>
 
-        <bean id="jdbcClient" class="org.springframework.jdbc.core.simple.JdbcClient"
-              factory-method="create">
-            <constructor-arg ref="dataSource"/>
-        </bean>
 
-        <bean id="namedParameterJdbcTemplate"
-              class="org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate">
-            <constructor-arg ref="dataSource"/>
-        </bean>
 
         <context:component-scan base-package="org.springframework.samples.petclinic.repository.jdbc"/>
     </beans>
