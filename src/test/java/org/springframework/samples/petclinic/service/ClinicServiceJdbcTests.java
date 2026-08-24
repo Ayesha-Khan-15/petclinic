@@ -17,7 +17,6 @@ package org.springframework.samples.petclinic.service;
 
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.context.annotation.ImportResource;
 
 /**
  * <p> Integration test using the jdbc profile.
@@ -29,7 +28,6 @@ import org.springframework.context.annotation.ImportResource;
 
 @SpringBootTest
 @ActiveProfiles({"h2", "jdbc"})
-@ImportResource("classpath:spring/business-config.xml")
 class ClinicServiceJdbcTests extends AbstractClinicServiceTests {
 
 
