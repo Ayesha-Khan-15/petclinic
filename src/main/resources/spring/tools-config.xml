@@ -28,11 +28,6 @@
     <!-- Call monitoring aspect that monitors call count and call invocation time -->
     <bean id="callMonitor" class="org.springframework.samples.petclinic.util.CallMonitoringAspect"/>
 
-    <!--
-        Exporter that exposes the CallMonitoringAspect via JMX,
-        based on the @ManagedResource, @ManagedAttribute, and @ManagedOperation annotations.
-    -->
-    <context:mbean-export/>
 
     <!-- Enables scanning for @Cacheable annotation -->
     <cache:annotation-driven/>

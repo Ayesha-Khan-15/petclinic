@@ -12,7 +12,7 @@ import org.springframework.boot.test.context.SpringBootTest;
  * @see AbstractClinicServiceTests AbstractClinicServiceTests for more details. </p>
  */
 
-@SpringBootTest
+@SpringBootTest(properties = "spring.jmx.enabled=false")
 @ActiveProfiles({"h2", "jpa"})
 class ClinicServiceJpaTests extends AbstractClinicServiceTests {
 
