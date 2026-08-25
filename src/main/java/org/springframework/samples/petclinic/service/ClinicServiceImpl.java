@@ -100,7 +100,7 @@ public class ClinicServiceImpl implements ClinicService {
     @Cacheable(value = "vets")
     public Collection<Vet> findVets() {
         return vetRepository.findAll();
-    }
+}
 
 	@Override
 	public Collection<Visit> findVisitsByPetId(int petId) {

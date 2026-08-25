@@ -15,6 +15,11 @@
  */
 package org.springframework.samples.petclinic.service;
 
+import java.util.Collection;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.samples.petclinic.model.Vet;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.boot.test.context.SpringBootTest;
 
@@ -30,5 +35,33 @@ import org.springframework.boot.test.context.SpringBootTest;
 @ActiveProfiles({"h2", "jdbc"})
 class ClinicServiceJdbcTests extends AbstractClinicServiceTests {
 
+    @Autowired
+    private ClinicService clinicService;
+
+    @Test
+    void debugClinicService() {
+
+        System.out.println(
+                "ACTUAL ClinicService bean = "
+                        + clinicService.getClass().getName());
+
+        Collection<Vet> vets = clinicService.findVets();
+
+        System.out.println(
+                "ClinicService returned vets = "
+                        + vets.size());
+
+        for (Vet vet : vets) {
+            System.out.println(
+                    "SERVICE vet -> id="
+                            + vet.getId()
+                            + ", name="
+                            + vet.getFirstName()
+                            + " "
+                            + vet.getLastName()
+                            + ", specialties="
+                            + vet.getNrOfSpecialties());
+        }
+    }
 
 }

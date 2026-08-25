@@ -24,6 +24,8 @@ import org.springframework.samples.petclinic.util.EntityUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.context.annotation.Profile;
 
+
+
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -57,35 +59,96 @@ public class JdbcVetRepositoryImpl implements VetRepository {
      */
     @Override
     public Collection<Vet> findAll() {
-        // Retrieve the list of all vets.
-        List<Vet> vets = new ArrayList<>(this.jdbcClient.sql(
-                "SELECT id, first_name, last_name FROM vets ORDER BY last_name,first_name")
-            .query(BeanPropertyRowMapper.newInstance(Vet.class))
-            .list());
 
-        // Retrieve the list of all possible specialties.
-        final List<Specialty> specialties = this.jdbcClient.sql("SELECT id, name FROM specialties")
-            .query(BeanPropertyRowMapper.newInstance(Specialty.class))
-            .list();
+        /*
+         * Step 1:
+         * Retrieve ALL vets independently from the specialty relationship.
+         *
+         * This is important because every vet must be returned, including
+         * vets that do not currently have a specialty.
+         */
+        List<Vet> vets = new ArrayList<>(
+                this.jdbcClient.sql(
+                                "SELECT id, first_name, last_name " +
+                                "FROM vets " +
+                                "ORDER BY last_name, first_name")
+                        .query(BeanPropertyRowMapper.newInstance(Vet.class))
+                        .list());
 
-        // Build each vet's list of specialties.
+        /*
+         * Temporary diagnostic logging.
+         *
+         * The failing test reports:
+         *
+         *   Vet id = 3 not found
+         *
+         * These statements allow us to verify exactly what the JDBC
+         * repository returns before the collection reaches ClinicService.
+         *
+         * Remove these two blocks after the defect has been diagnosed.
+         */
+        System.out.println("JDBC vets count = " + vets.size());
+
         for (Vet vet : vets) {
-            final List<Integer> vetSpecialtiesIds = this.jdbcClient.sql(
-                    "SELECT specialty_id FROM vet_specialties WHERE vet_id=?")
-                .param(vet.getId())
-                .query(
-                    new BeanPropertyRowMapper<Integer>() {
+            System.out.println(
+                    "JDBC vet -> id=" + vet.getId()
+                            + ", firstName=" + vet.getFirstName()
+                            + ", lastName=" + vet.getLastName()
+                            + ", specialties=" + vet.getNrOfSpecialties());
+        }
+
+        /*
+         * Step 2:
+         * Retrieve all available specialties.
+         */
+        List<Specialty> specialties = this.jdbcClient
+                .sql("SELECT id, name FROM specialties")
+                .query(BeanPropertyRowMapper.newInstance(Specialty.class))
+                .list();
+
+        /*
+         * Step 3:
+         * For every vet, retrieve the specialty IDs from the
+         * vet_specialties join table.
+         */
+        for (Vet vet : vets) {
+
+            List<Integer> vetSpecialtiesIds = this.jdbcClient
+                    .sql(
+                            "SELECT specialty_id " +
+                            "FROM vet_specialties " +
+                            "WHERE vet_id = ?")
+                    .param(vet.getId())
+                    .query(new BeanPropertyRowMapper<Integer>() {
+
                         @Override
                         public Integer mapRow(ResultSet rs, int row) throws SQLException {
                             return rs.getInt(1);
                         }
-                    }
-                ).list();
-            for (int specialtyId : vetSpecialtiesIds) {
-                Specialty specialty = EntityUtils.getById(specialties, Specialty.class, specialtyId);
+
+                    })
+                    .list();
+
+            /*
+             * Step 4:
+             * Convert specialty IDs into Specialty objects and
+             * attach them to the Vet.
+             */
+            for (Integer specialtyId : vetSpecialtiesIds) {
+
+                Specialty specialty = EntityUtils.getById(
+                        specialties,
+                        Specialty.class,
+                        specialtyId);
+
                 vet.addSpecialty(specialty);
             }
         }
+
+        /*
+         * Step 5:
+         * Return ALL vets.
+         */
         return vets;
     }
 }
