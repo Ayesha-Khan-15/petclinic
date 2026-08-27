@@ -177,10 +177,6 @@
              SPRING OXM / JAXB
              Required by the /vets.xml functionality.
              ======================================================== -->
-        <dependency>
-            <groupId>org.springframework</groupId>
-            <artifactId>spring-oxm</artifactId>
-        </dependency>
 
         <dependency>
             <groupId>jakarta.xml.bind</groupId>
